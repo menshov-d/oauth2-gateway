@@ -1,0 +1,18 @@
+{
+    "extends": "../tsconfig.test.json",
+    "compilerOptions": {
+        "noEmit": true,
+        "types": [
+            "node",
+            "jest"
+        ],
+        "typeRoots": [
+            "../node_modules/@types"
+        ]
+    },
+    "include": [
+        "./**/*.ts",
+        "../src/**/*.ts",
+        "../src/**/*.d.ts"
+    ]
+}

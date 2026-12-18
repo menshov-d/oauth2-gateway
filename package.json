@@ -1,0 +1,69 @@
+{
+    "name": "oauth2-gateway",
+    "version": "1.0.0",
+    "description": "OAuth2-сервер выпуска токенов + API-шлюз (TypeScript, Express, oauth2orize, MikroORM/PostgreSQL) с аудит-логированием в БД",
+    "license": "MIT",
+    "main": "dist/index.js",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc -p tsconfig.json",
+        "start": "node dist/index.js",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:cov": "jest --coverage",
+        "lint": "eslint \"src/**/*.ts\"",
+        "lint:fix": "eslint \"src/**/*.ts\" --fix",
+        "format": "prettier --write \"src/**/*.ts\"",
+        "db:migrate": "mikro-orm migration:up",
+        "db:migrate:create": "mikro-orm migration:create",
+        "db:seed": "tsx src/db/seed.ts",
+        "db:recreate": "mikro-orm schema:drop --run && mikro-orm migration:up"
+    },
+    "dependencies": {
+        "@mikro-orm/core": "^6.3.0",
+        "@mikro-orm/migrations": "^6.3.0",
+        "@mikro-orm/postgresql": "^6.3.0",
+        "bcryptjs": "^2.4.3",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "express-rate-limit": "^7.4.0",
+        "helmet": "^7.1.0",
+        "http-proxy-middleware": "^3.0.0",
+        "oauth2orize": "^1.12.0",
+        "pino": "^9.3.2",
+        "pino-http": "^10.2.0",
+        "reflect-metadata": "^0.2.2",
+        "zod": "^3.23.8"
+    },
+    "devDependencies": {
+        "@mikro-orm/cli": "^6.3.0",
+        "@types/bcryptjs": "^2.4.6",
+        "@types/cors": "^2.8.17",
+        "@types/express": "^4.17.21",
+        "@types/jest": "^29.5.12",
+        "@types/node": "^20.14.10",
+        "@types/oauth2orize": "^1.11.3",
+        "@types/supertest": "^6.0.2",
+        "@typescript-eslint/eslint-plugin": "^7.16.0",
+        "@typescript-eslint/parser": "^7.16.0",
+        "eslint": "^8.57.0",
+        "jest": "^29.7.0",
+        "pino-pretty": "^11.2.1",
+        "prettier": "^3.3.2",
+        "supertest": "^7.0.0",
+        "ts-jest": "^29.2.5",
+        "ts-node": "^10.9.2",
+        "tsx": "^4.16.2",
+        "typescript": "^5.5.3"
+    },
+    "mikro-orm": {
+        "useTsNode": true,
+        "configPaths": [
+            "./src/db/mikro-orm.config.ts"
+        ]
+    }
+}

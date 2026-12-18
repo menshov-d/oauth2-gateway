@@ -1,0 +1,24 @@
+{
+    "routes": [
+        {
+            "id": "users",
+            "prefix": "/api/users",
+            "upstream": "${USERS_SERVICE_URL}",
+            "stripPrefix": true,
+            "auth": true,
+            "scopes": [
+                "users.read"
+            ]
+        },
+        {
+            "id": "orders",
+            "prefix": "/api/orders",
+            "upstream": "${ORDERS_SERVICE_URL}",
+            "stripPrefix": true,
+            "auth": true,
+            "scopes": [
+                "orders.write"
+            ]
+        }
+    ]
+}
